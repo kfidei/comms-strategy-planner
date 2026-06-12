@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Communications Strategy & Messaging Plan</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --card: #1a1d29;
+    --accent: #6c8cff;
+    --good: #4ade80;
+    --warn: #fbbf24;
+    --bad: #f87171;
+    --text: #e6e8ef;
+    --text-dim: #9aa0b4;
+    --border: #2a2e3d;
+
+    /* Leverage tiers (Meadows-inspired, plain-language to the consultant) */
+    --tier1: #22d3ee; /* Day-to-day management */
+    --tier2: #60a5fa; /* Communication & feedback */
+    --tier3: #a78bfa; /* Relationships & structure */
+    --tier4: #f59e0b; /* Framing & mindset */
+
+    /* Channel colors */
+    --ch-peer: #34d399;
+    --ch-manager: #60a5fa;
+    --ch-exec: #f59e0b;
+    --ch-written: #9aa0b4;
+    --ch-facetoface: #f472b6;
+    --ch-digital: #a78bfa;
+    --ch-default: #6b7280;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    padding: 24px;
+    max-width: 1100px;
+    margin: 0 auto;
+    line-height: 1.5;
+  }
+  h1 { font-size: 26px; margin-bottom: 4px; }
+  .subtitle { color: var(--text-dim); margin-bottom: 20px; font-size: 14px; }
+  h2 { font-size: 16px; margin-bottom: 10px; }
+
+  .section {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-top: 3px solid var(--accent);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 18px;
+  }
+  .section-change { border-top-color: var(--accent); }
+  .section-input { border-top-color: var(--tier1); }
+  .section-plan { border-top-color: var(--tier3); }
+  .section-insights { border-top-color: var(--tier4); }
+  .section-audiences { border-top-color: var(--tier2); }
+
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+  }
+  @media (max-width: 800px) {
+    .two-col { grid-template-columns: 1fr; }
+  }
+
+  label { font-size: 13px; color: var(--text-dim); display: block; margin-bottom: 4px; }
+  input[type=text], textarea, select {
+    width: 100%;
+    background: #11141d;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text);
+    padding: 9px 12px;
+    font-size: 14px;
+    font-family: inherit;
+  }
+  textarea { resize: vertical; min-height: 70px; }
+  input[type=text]:focus, textarea:focus, select:focus { outline: none; border-color: var(--accent); }
+
+  .form-row { margin-bottom: 12px; }
+
+  button {
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 8px;
+    padding: 9px 16px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  button:hover { opacity: 0.9; }
+  button.secondary {
+    background: transparent;
+    border: 1px solid var(--border);
+    color: var(--text-dim);
+  }
+  button.danger {
+    background: transparent;
+    border: 1px solid var(--bad);
+    color: var(--bad);
+  }
+  .row { display: flex; gap: 10px; align-items: center; margin-top: 10px; flex-wrap: wrap; }
+
+  /* Messaging plan table */
+  .plan-table-wrap { overflow-x: auto; }
+  .plan-table { width: 100%; border-collapse: collapse; font-size: 13px; min-width: 720px; }
+  .plan-table th, .plan-table td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .plan-table th { color: var(--text-dim); font-size: 11px; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 700; }
+  .plan-table tr:last-child td { border-bottom: none; }
+  .tier-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; vertical-align: middle; flex-shrink: 0; }
+  .channel-tag {
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    background: color-mix(in srgb, var(--ch-color, var(--text-dim)) 18%, transparent);
+    color: var(--ch-color, var(--text-dim));
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* Audience list */
+  .audience-card {
+    background: #11141d;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--ch-color, var(--text-dim));
+    border-radius: 8px;
+    padding: 10px 12px;
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .audience-card .aud-header { display: flex; justify-content: space-between; align-items: center; }
+  .audience-card .aud-name { font-weight: 600; }
+  .audience-card .aud-desc { color: var(--text-dim); font-size: 12px; }
+  .audience-card .aud-meta { display: flex; gap: 10px; margin-top: 6px; font-size: 11px; color: var(--text-dim); flex-wrap: wrap; align-items: center; }
+
+  .sentiment-pill {
+    display: inline-block;
+    padding: 1px 7px;
+    border-radius: 999px;
+    font-size: 11px;
+    font-weight: 600;
+  }
+  .sentiment-positive { background: rgba(74,222,128,0.15); color: var(--good); }
+  .sentiment-negative { background: rgba(248,113,113,0.15); color: var(--bad); }
+  .sentiment-neutral { background: rgba(154,160,180,0.15); color: var(--text-dim); }
+
+  /* Insights */
+  .insight {
+    padding: 10px 12px;
+    border-radius: 8px;
+    background: #11141d;
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--tier-color, var(--accent));
+    margin-bottom: 8px;
+    font-size: 13px;
+  }
+  .insight .insight-tag {
+    display: inline-block;
+    font-size: 10px;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--tier-color, var(--accent));
+    margin-bottom: 4px;
+    margin-right: 8px;
+    font-weight: 700;
+  }
+  .empty { color: var(--text-dim); font-size: 13px; padding: 8px 0; }
+
+  /* Insight legend */
+  .insight-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 16px;
+    margin-bottom: 12px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--border);
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+  .insight-legend .key {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+  }
+  .insight-legend .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+
+  /* History */
+  .log-entry {
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .log-entry:last-child { border-bottom: none; }
+  .log-entry .log-meta { color: var(--text-dim); font-size: 11px; margin-top: 4px; display: flex; gap: 10px; flex-wrap: wrap; }
+
+  .small-text { font-size: 12px; color: var(--text-dim); margin-top: 6px; }
+</style>
+</head>
+<body>
+
+<h1>📣 Communications Strategy & Messaging Plan</h1>
+<div class="subtitle">Log notes about each audience — how they're talking about the change, where they get information, who they trust. The agent builds your audience/message/channel/cadence grid and tailors the approach for each group.</div>
+
+<div class="section section-change">
+  <h2>The change</h2>
+  <div class="form-row">
+    <label for="changeDesc">What's the change you're communicating about?</label>
+    <textarea id="changeDesc" placeholder="e.g. 'We're rolling out a new ticketing system across all support teams, replacing the current email-based workflow.'" oninput="updateChangeDescription(this.value)"></textarea>
+  </div>
+  <div class="small-text">This sets the context for the plan below — it's shown alongside your messaging grid as a reminder of what every message should tie back to.</div>
+</div>
+
+<div class="two-col">
+  <div class="section section-input">
+    <h2>Add an audience</h2>
+    <div class="form-row">
+      <label for="audName">Audience / group name</label>
+      <input type="text" id="audName" placeholder="e.g. Frontline support staff">
+    </div>
+    <div class="form-row">
+      <label for="audDesc">Description (optional)</label>
+      <input type="text" id="audDesc" placeholder="e.g. ~40 people across 3 regional teams">
+    </div>
+    <button onclick="addAudience()">Add audience</button>
+    <div class="small-text">Add each group you need to communicate with separately — e.g. frontline staff, middle managers, IT, executive sponsors.</div>
+  </div>
+
+  <div class="section section-input">
+    <h2>Log an update</h2>
+    <textarea id="noteInput" placeholder="e.g. 'Frontline support staff are still skeptical — they feel like leadership keeps changing the plan without asking them. They mostly hear about updates from their team lead in daily huddles, not email.'"></textarea>
+    <div class="row">
+      <button onclick="submitNote()">Analyze & Log</button>
+      <span class="small-text">Mention the audience by name — the agent reads sentiment, framing, and channel/messenger clues.</span>
+    </div>
+    <div id="noteFeedback"></div>
+  </div>
+</div>
+
+<div class="section section-plan">
+  <h2>Messaging plan</h2>
+  <div class="insight-legend">
+    <span class="key"><span class="dot" style="background:var(--tier1)"></span>Day-to-day management</span>
+    <span class="key"><span class="dot" style="background:var(--tier2)"></span>Communication & feedback</span>
+    <span class="key"><span class="dot" style="background:var(--tier3)"></span>Relationships & structure</span>
+    <span class="key"><span class="dot" style="background:var(--tier4)"></span>Framing & mindset</span>
+  </div>
+  <div id="planTableWrap" class="plan-table-wrap">
+    <table class="plan-table">
+      <thead>
+        <tr>
+          <th>Audience</th>
+          <th>Current tone</th>
+          <th>Key message angle</th>
+          <th>Channel</th>
+          <th>Messenger</th>
+          <th>Cadence</th>
+        </tr>
+      </thead>
+      <tbody id="planTableBody"></tbody>
+    </table>
+  </div>
+  <div id="planEmpty" class="empty">Add audiences and log notes to generate the messaging plan.</div>
+  <div class="small-text">The dot beside each message angle shows which leverage tier it draws on — see legend above.</div>
+</div>
+
+<div class="two-col">
+  <div class="section section-insights">
+    <h2>Insights</h2>
+    <div id="insightsList"></div>
+  </div>
+  <div class="section section-audiences">
+    <h2>Audiences</h2>
+    <div id="audienceList"></div>
+  </div>
+</div>
+
+<div class="section">
+  <h2>Recent notes</h2>
+  <div id="historyList"></div>
+</div>
+
+<div class="section">
+  <h2>Project data</h2>
+  <div class="row">
+    <button class="secondary" onclick="exportData()">Export project (JSON)</button>
+    <button class="secondary" onclick="document.getElementById('importFile').click()">Import project</button>
+    <input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
+    <button class="danger" onclick="resetData()">Reset / start new project</button>
+  </div>
+  <div class="small-text">Working with multiple clients? Export before starting a new project, and import to pick a previous one back up. Everything is stored locally in this browser only.</div>
+</div>
+
+<script>
+// ---------- Data model ----------
+const STORAGE_KEY = 'commsStrategyData_v1';
+
+function loadData() {
+  const raw = localStorage.getItem(STORAGE_KEY);
+  if (!raw) {
+    const fresh = { audiences: [], notes: [], changeDescription: '' };
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(fresh));
+    return fresh;
+  }
+  const data = JSON.parse(raw);
+  if (typeof data.changeDescription !== 'string') data.changeDescription = '';
+  return data;
+}
+function saveData() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); }
+
+let state = loadData();
+
+function updateChangeDescription(value) {
+  state.changeDescription = value;
+  saveData();
+}
+
+// ---------- Sentiment lexicon (shared pattern with stakeholder tracker) ----------
+const POSITIVE_WORDS = ['great','good','positive','onboard','on board','open','excited','supportive','enthusiastic','engaged','agreed','aligned','improved','better','optimistic','encouraged','warmed up','came around','convinced','reassured','confident'];
+const NEGATIVE_WORDS = ['skeptical','resistant','frustrated','angry','worried','concerned','negative','pushback','opposed','disengaged','cynical','annoyed','upset','anxious','blocked','reluctant','doubtful','unhappy','distrust'];
+
+function analyzeSentiment(text) {
+  const lower = text.toLowerCase();
+  let pos = 0, neg = 0;
+  for (const w of POSITIVE_WORDS) if (lower.includes(w)) pos++;
+  for (const w of NEGATIVE_WORDS) if (lower.includes(w)) neg++;
+  const score = pos - neg;
+  let label = 'neutral';
+  if (score > 0) label = 'positive';
+  else if (score < 0) label = 'negative';
+  return { label, score };
+}
+
+// ---------- Framing / ownership language (Meadows' highest-leverage point: goals & paradigm) ----------
+// Looks for whether a group talks about the change as being done TO them
+// ("not our call", "their decision") vs WITH them ("we", "our team", "together").
+const EXTERNAL_FRAMING_PHRASES = ["not my job","not my problem","someone else's","someone else","above my pay grade","not our department","not our team","not up to us","that's on them","their problem","their job","they should","they need to","leadership's call","leadership's decision","done to us","decided for us","without asking us","not consulted","wasn't consulted","weren't consulted"];
+const OWNERSHIP_FRAMING_PHRASES = ["we should","we need","we can","our team","our responsibility","our job","together","let's","us to","we were asked","we got a say"];
+
+function analyzeFraming(text) {
+  const lower = text.toLowerCase();
+  let external = 0, ownership = 0;
+  for (const p of EXTERNAL_FRAMING_PHRASES) if (lower.includes(p)) external++;
+  for (const p of OWNERSHIP_FRAMING_PHRASES) if (lower.includes(p)) ownership++;
+  return { external, ownership };
+}
+
+// ---------- Channel / messenger signal detection (Meadows' "structure of information flows") ----------
+// Notes about how a group currently gets information reveal which channel and
+// messenger will actually land — quietly mapped to Kotter's "communicate the vision" grid.
+const CHANNEL_SIGNALS = {
+  peer: {
+    label: 'Peer stories & informal conversations',
+    messenger: 'Peer champions / team members',
+    phrases: ['trust their coworkers','trust each other','from each other','peer','colleagues','word of mouth','grapevine','team members talking','from their teammates','hear it from each other']
+  },
+  manager: {
+    label: 'Direct manager / team lead',
+    messenger: 'Direct manager or team lead',
+    phrases: ['their manager','direct supervisor','team lead','from their boss','their lead','manager tells them','one-on-one with their manager','their supervisor']
+  },
+  exec: {
+    label: 'Senior leadership updates',
+    messenger: 'Senior leadership',
+    phrases: ['leadership','executive','senior leaders','from the top','ceo','from the vp','town hall from leadership','c-suite']
+  },
+  written: {
+    label: 'Email & written updates',
+    messenger: 'Project / change team',
+    phrases: ['email','newsletter','memo','intranet','written update','reads email','reads the newsletter']
+  },
+  faceToFace: {
+    label: 'In-person / live sessions',
+    messenger: 'Project / change team or local leader',
+    phrases: ['in person','face to face','town hall','huddle','team meeting','stand-up','live session','q&a session']
+  },
+  digital: {
+    label: 'Chat / digital channels',
+    messenger: 'Project / change team',
+    phrases: ['slack','teams chat','group chat','app notification','text message','whatsapp']
+  }
+};
+
+const CHANNEL_COLORS = {
+  peer: 'var(--ch-peer)',
+  manager: 'var(--ch-manager)',
+  exec: 'var(--ch-exec)',
+  written: 'var(--ch-written)',
+  faceToFace: 'var(--ch-facetoface)',
+  digital: 'var(--ch-digital)'
+};
+
+function analyzeChannels(text) {
+  const lower = text.toLowerCase();
+  const counts = {};
+  for (const key of Object.keys(CHANNEL_SIGNALS)) {
+    let c = 0;
+    for (const p of CHANNEL_SIGNALS[key].phrases) if (lower.includes(p)) c++;
+    if (c > 0) counts[key] = c;
+  }
+  return counts;
+}
+
+function dominantChannel(a) {
+  const sig = a.channelSignals || {};
+  let best = null, bestCount = 0;
+  for (const key of Object.keys(CHANNEL_SIGNALS)) {
+    const c = sig[key] || 0;
+    if (c > bestCount) { bestCount = c; best = key; }
+  }
+  return best;
+}
+
+function channelInfo(a) {
+  const dom = dominantChannel(a);
+  if (!dom) {
+    return {
+      label: 'Not yet known',
+      messenger: 'Project/change team (default)',
+      color: 'var(--ch-default)'
+    };
+  }
+  const c = CHANNEL_SIGNALS[dom];
+  return { label: c.label, messenger: c.messenger, color: CHANNEL_COLORS[dom] };
+}
+
+// ---------- Message tailoring ----------
+// Tier 1 = surface/day-to-day, Tier 4 = deepest (goals & framing) — same plain-language
+// scale used across these tools.
+const LEVERAGE_TIERS = {
+  1: { color: 'var(--tier1)', label: 'Day-to-day management' },
+  2: { color: 'var(--tier2)', label: 'Communication & feedback' },
+  3: { color: 'var(--tier3)', label: 'Relationships & structure' },
+  4: { color: 'var(--tier4)', label: 'Framing & mindset' }
+};
+
+function mkInsight(tier, tag, html) {
+  const color = LEVERAGE_TIERS[tier].color;
+  return `<div class="insight" style="--tier-color:${color}"><span class="insight-tag">${tag}</span>${html}</div>`;
+}
+
+function messageAngle(a) {
+  const ext = a.framingExternal || 0, own = a.framingOwnership || 0;
+  const lastSentiment = a.sentimentHistory.length ? a.sentimentHistory[a.sentimentHistory.length - 1].label : 'neutral';
+
+  // Tier 4 — how the change is framed matters more than what's said.
+  if (ext >= 1 && ext > own) {
+    return { tier: 4, text: `Frame this as "how should we..." rather than announcing a decision — this group currently talks about the change as something being done to them, not with them. Build in a real chance for their input before the next message goes out.` };
+  }
+  // Tier 2 — sentiment shapes what gets said first (a feedback/communication issue).
+  if (lastSentiment === 'negative') {
+    return { tier: 2, text: `Lead with the specific concern you're hearing — acknowledge it directly before explaining what's changing and why. Don't open with benefits.` };
+  }
+  if (lastSentiment === 'positive') {
+    return { tier: 2, text: `Reinforce why this matters and invite them to share their experience — this group may be effective informal advocates right now.` };
+  }
+  // Tier 1 — default, routine awareness-building.
+  return { tier: 1, text: `Build basic awareness: what's changing, when, and what it means for their day-to-day work.` };
+}
+
+function cadenceRecommendation(a) {
+  const ext = a.framingExternal || 0, own = a.framingOwnership || 0;
+  const lastSentiment = a.sentimentHistory.length ? a.sentimentHistory[a.sentimentHistory.length - 1].label : 'neutral';
+  if (lastSentiment === 'negative' || (ext >= 1 && ext > own)) return 'Weekly check-ins until sentiment improves';
+  if (lastSentiment === 'positive') return 'Monthly updates + invite them to spread the word';
+  return 'Bi-weekly updates';
+}
+
+function escapeRegex(s) {
+  return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+function escapeHtml(str) {
+  return String(str).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+
+function findMentionedAudiences(text) {
+  const lower = text.toLowerCase();
+  return state.audiences.filter(a => new RegExp(`\\b${escapeRegex(a.name.toLowerCase())}\\b`, 'i').test(lower));
+}
+
+// ---------- Audience actions ----------
+function addAudience() {
+  const name = document.getElementById('audName').value.trim();
+  const description = document.getElementById('audDesc').value.trim();
+  if (!name) return;
+  state.audiences.push({
+    id: 'aud_' + Date.now() + '_' + Math.random().toString(36).slice(2,7),
+    name, description,
+    sentimentHistory: [],
+    mentionCount: 0,
+    framingExternal: 0,
+    framingOwnership: 0,
+    channelSignals: {}
+  });
+  saveData();
+  document.getElementById('audName').value = '';
+  document.getElementById('audDesc').value = '';
+  render();
+}
+
+function removeAudience(id) {
+  if (!confirm('Remove this audience from the plan? Notes will remain in history.')) return;
+  state.audiences = state.audiences.filter(a => a.id !== id);
+  saveData();
+  render();
+}
+
+// ---------- Note actions ----------
+function submitNote() {
+  const input = document.getElementById('noteInput');
+  const text = input.value.trim();
+  if (!text) return;
+
+  const mentioned = findMentionedAudiences(text);
+  const sentiment = analyzeSentiment(text);
+  const framing = analyzeFraming(text);
+  const channels = analyzeChannels(text);
+
+  for (const a of mentioned) {
+    a.sentimentHistory.push({ date: new Date().toISOString(), score: sentiment.score, label: sentiment.label });
+    a.mentionCount = (a.mentionCount || 0) + 1;
+    a.framingExternal = (a.framingExternal || 0) + framing.external;
+    a.framingOwnership = (a.framingOwnership || 0) + framing.ownership;
+    a.channelSignals = a.channelSignals || {};
+    for (const [key, count] of Object.entries(channels)) {
+      a.channelSignals[key] = (a.channelSignals[key] || 0) + count;
+    }
+  }
+
+  const noteEntry = {
+    id: 'note_' + Date.now(),
+    date: new Date().toISOString(),
+    text,
+    mentions: mentioned.map(a => a.id),
+    sentiment: sentiment.label
+  };
+  state.notes.unshift(noteEntry);
+  saveData();
+
+  // Feedback
+  const fb = document.getElementById('noteFeedback');
+  if (mentioned.length === 0) {
+    fb.innerHTML = `<div class="insight"><span class="insight-tag">No matches</span>Logged, but no known audiences were recognized in this note. Add the audience above first, or mention it by the exact name you gave it.</div>`;
+  } else {
+    const chKeys = Object.keys(channels);
+    const chNote = chKeys.length ? ` · channel signal: ${chKeys.map(k => CHANNEL_SIGNALS[k].label.toLowerCase()).join(', ')}` : '';
+    fb.innerHTML = `<div class="insight"><span class="insight-tag">Logged</span>Recognized: ${mentioned.map(a => a.name).join(', ')} · sentiment read as <span class="sentiment-pill sentiment-${sentiment.label}">${sentiment.label}</span>${chNote}</div>`;
+  }
+
+  input.value = '';
+  render();
+}
+
+// ---------- Insights generation ----------
+function generateInsights() {
+  const insights = [];
+  if (state.audiences.length === 0) {
+    return [`<div class="empty">Add a few audiences and log notes about how they're talking about the change to start seeing tailored messaging guidance here.</div>`];
+  }
+
+  // Tier 1 — gaps in the plan are a day-to-day management issue.
+  const noNotes = state.audiences.filter(a => (a.mentionCount || 0) === 0);
+  if (noNotes.length > 0) {
+    insights.push(mkInsight(1, 'Gap', `No notes yet for: ${noNotes.map(a => a.name).join(', ')}. The messaging plan is using defaults for these groups until you log something about how they're currently talking about the change.`));
+  }
+
+  // Tier 1 — always-on snapshot so the panel reflects current state as soon as
+  // notes exist, even before a deeper pattern (trend, channel, framing) emerges.
+  for (const a of state.audiences) {
+    if ((a.mentionCount || 0) > 0) {
+      const lastSentiment = a.sentimentHistory.length ? a.sentimentHistory[a.sentimentHistory.length - 1].label : 'neutral';
+      insights.push(mkInsight(1, 'Snapshot', `<b>${a.name}</b> — current tone reads ${lastSentiment} (${a.mentionCount} note${a.mentionCount===1?'':'s'} logged). Recommended cadence: ${cadenceRecommendation(a).toLowerCase()}.`));
+    }
+  }
+
+  // Tier 2 — sentiment trend over time is a feedback-loop signal.
+  for (const a of state.audiences) {
+    if (a.sentimentHistory.length >= 3) {
+      const last3 = a.sentimentHistory.slice(-3).map(h => h.score);
+      const declining = last3[0] > last3[1] && last3[1] >= last3[2] && last3[2] < 0;
+      const improving = last3[0] < last3[1] && last3[1] <= last3[2] && last3[2] > 0;
+      if (declining) {
+        insights.push(mkInsight(2, 'Early warning', `<b>${a.name}</b>'s tone has been trending more negative across recent notes. Consider tightening the cadence and addressing the specific concern directly before the next update.`));
+      } else if (improving) {
+        insights.push(mkInsight(2, 'Momentum', `<b>${a.name}</b>'s tone has been trending more positive — a good moment to ask them to help carry the message to peers.`));
+      }
+    }
+  }
+
+  // Tier 3 — channel/messenger fit is about the informal structure of how
+  // information actually moves through this group.
+  for (const a of state.audiences) {
+    const dom = dominantChannel(a);
+    if (dom) {
+      const c = CHANNEL_SIGNALS[dom];
+      insights.push(mkInsight(3, 'Channel insight', `<b>${a.name}</b> responds better to ${c.label.toLowerCase()} than to broad announcements — route key messages through ${c.messenger.toLowerCase()} rather than a company-wide memo.`));
+    }
+  }
+
+  // Tier 4 — framing/paradigm language, the deepest lever.
+  for (const a of state.audiences) {
+    const ext = a.framingExternal || 0, own = a.framingOwnership || 0;
+    if (ext >= 1 && ext > own) {
+      insights.push(mkInsight(4, 'Reframe opportunity', `<b>${a.name}</b> talks about this change as something being decided <i>for</i> them rather than <i>with</i> them. Before adding more messages, consider whether the next update can include a real chance for their input — how this is framed may matter more than the content itself.`));
+    }
+  }
+
+  if (insights.length === 0) {
+    insights.push(`<div class="empty">Log a few more notes — tailored guidance will appear here as patterns emerge.</div>`);
+  }
+  return insights;
+}
+
+// ---------- Rendering ----------
+function render() {
+  renderPlanTable();
+  renderAudienceList();
+  renderInsights();
+  renderHistory();
+}
+
+function renderPlanTable() {
+  const wrap = document.getElementById('planTableWrap');
+  const empty = document.getElementById('planEmpty');
+  const body = document.getElementById('planTableBody');
+  if (state.audiences.length === 0) {
+    wrap.style.display = 'none';
+    empty.style.display = 'block';
+    return;
+  }
+  wrap.style.display = '';
+  empty.style.display = 'none';
+
+  body.innerHTML = state.audiences.map(a => {
+    const lastSentiment = a.sentimentHistory.length ? a.sentimentHistory[a.sentimentHistory.length - 1].label : 'neutral';
+    const angle = messageAngle(a);
+    const ch = channelInfo(a);
+    const cadence = cadenceRecommendation(a);
+    return `<tr>
+      <td><b>${escapeHtml(a.name)}</b>${a.description ? `<div class="small-text">${escapeHtml(a.description)}</div>` : ''}</td>
+      <td><span class="sentiment-pill sentiment-${lastSentiment}">${lastSentiment}</span></td>
+      <td><span class="tier-dot" style="background:${LEVERAGE_TIERS[angle.tier].color}"></span>${angle.text}</td>
+      <td><span class="channel-tag" style="--ch-color:${ch.color}">${ch.label}</span></td>
+      <td>${ch.messenger}</td>
+      <td>${cadence}</td>
+    </tr>`;
+  }).join('');
+}
+
+function renderAudienceList() {
+  const el = document.getElementById('audienceList');
+  if (state.audiences.length === 0) {
+    el.innerHTML = '<div class="empty">No audiences added yet.</div>';
+    return;
+  }
+  el.innerHTML = state.audiences.map(a => {
+    const lastSentiment = a.sentimentHistory.length ? a.sentimentHistory[a.sentimentHistory.length - 1].label : 'neutral';
+    const ch = channelInfo(a);
+    return `
+    <div class="audience-card" style="--ch-color:${ch.color}">
+      <div class="aud-header">
+        <div>
+          <span class="aud-name">${escapeHtml(a.name)}</span>
+          ${a.description ? `<div class="aud-desc">${escapeHtml(a.description)}</div>` : ''}
+        </div>
+        <button class="danger" style="padding:4px 10px; font-size:11px;" onclick="removeAudience('${a.id}')">Remove</button>
+      </div>
+      <div class="aud-meta">
+        <span class="channel-tag" style="--ch-color:${ch.color}">${ch.label}</span>
+        <span>${a.mentionCount || 0} note${(a.mentionCount||0)===1?'':'s'}</span>
+        <span class="sentiment-pill sentiment-${lastSentiment}">${lastSentiment}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+function renderInsights() {
+  document.getElementById('insightsList').innerHTML = generateInsights().join('');
+}
+
+function renderHistory() {
+  const el = document.getElementById('historyList');
+  if (state.notes.length === 0) {
+    el.innerHTML = '<div class="empty">No notes logged yet.</div>';
+    return;
+  }
+  el.innerHTML = state.notes.slice(0, 20).map(n => {
+    const names = n.mentions.map(id => {
+      const a = state.audiences.find(a => a.id === id);
+      return a ? a.name : null;
+    }).filter(Boolean);
+    return `
+    <div class="log-entry">
+      <div>${escapeHtml(n.text)}</div>
+      <div class="log-meta">
+        <span>${names.length ? names.join(', ') : 'no audiences recognized'}</span>
+        <span class="sentiment-pill sentiment-${n.sentiment}">${n.sentiment}</span>
+        <span>${new Date(n.date).toLocaleString()}</span>
+      </div>
+    </div>`;
+  }).join('');
+}
+
+// ---------- Project data actions ----------
+function exportData() {
+  const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'comms-strategy-export.json';
+  a.click();
+  URL.revokeObjectURL(url);
+}
+
+function importData(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = e => {
+    try {
+      const data = JSON.parse(e.target.result);
+      if (!data.audiences || !data.notes) throw new Error('Invalid file format');
+      state = data;
+      if (typeof state.changeDescription !== 'string') state.changeDescription = '';
+      saveData();
+      document.getElementById('changeDesc').value = state.changeDescription;
+      render();
+    } catch (err) {
+      const fb = document.getElementById('noteFeedback');
+      fb.innerHTML = `<div class="insight"><span class="insight-tag">Import failed</span>${err.message}</div>`;
+    }
+  };
+  reader.readAsText(file);
+  event.target.value = '';
+}
+
+function resetData() {
+  if (!confirm('Start a new project? This clears the current messaging plan and notes from this browser. Export first if you want to keep it.')) return;
+  state = { audiences: [], notes: [], changeDescription: '' };
+  saveData();
+  document.getElementById('changeDesc').value = '';
+  render();
+}
+
+document.getElementById('changeDesc').value = state.changeDescription || '';
+render();
+</script>
+</body>
+</html>
